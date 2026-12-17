@@ -1,22 +1,46 @@
-
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-    <title>My First Website</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <style>
-        body {
-            font-family: Arial;
-            text-align: center;
-            padding: 100px 20px;
-            background: #f2f5fa;
-        }
-        h1 { color: #094e9b; }
-        p { color: #555; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Join your team</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; text-align: center; padding: 48px 24px; margin: 0; }
+    a { display: block; max-width: 320px; margin: 14px auto; padding: 15px; border-radius: 12px;
+        text-decoration: none; font-weight: 600; border: 1px solid #0a66ff; color: #0a66ff; }
+    a.primary { background: #0a66ff; color: #fff; }
+    [hidden] { display: none; }
+  </style>
 </head>
 <body>
-    <h1>Welcome to My Website!</h1>
-    <p>My website is hosted for free using GitHub Pages.</p>
+  <h2>Join your team on NewCRM</h2>
+  <p id="info">Install the app, then tap your invite link again.</p>
+  <a id="open" class="primary" hidden>Open in App</a>
+  <a id="store" hidden>Get it on the App Store</a>
+
+  <script>
+    // 1. Put your App Store link here, e.g. "https://apps.apple.com/app/id1234567890"
+    const APP_STORE_URL = "";
+    // 2. Set to true after Universal Links work
+    const AUTO_REDIRECT = false;
+
+    const code = new URLSearchParams(location.search).get("code");
+
+    if (!code || !/^[A-Za-z0-9]+$/.test(code)) {
+      document.getElementById("info").textContent =
+        "This invite link is not valid. Ask your manager for a new link.";
+    } else {
+      const open = document.getElementById("open");
+      open.href = "newcrm://invite?code=" + code;
+      open.hidden = false;
+
+      if (APP_STORE_URL) {
+        const store = document.getElementById("store");
+        store.href = APP_STORE_URL;
+        store.hidden = false;
+        if (AUTO_REDIRECT) setTimeout(() => location.href = APP_STORE_URL, 2500);
+      }
+    }
+  </script>
 </body>
 </html>
